@@ -1,0 +1,6 @@
+.venv/
+.idea/
+train_images/
+test_images/
+val_images/
+*.pth
