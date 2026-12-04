@@ -2,8 +2,14 @@ torch
 torchvision
 fastapi
 uvicorn[standard]
+python-multipart
 streamlit
 requests
 pillow
-mlflow
+numpy
+pandas
 scikit-learn
+matplotlib
+opencv-python-headless
+tqdm
+mlflow
