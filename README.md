@@ -189,4 +189,4 @@ Open `http://localhost:8501`, upload a fundus image and press **Analyze image**.
 
 ## Author
 
-[Your name], [Your college / course]
+Rushabh Sanjay Borkar
