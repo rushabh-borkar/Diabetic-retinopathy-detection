@@ -137,13 +137,23 @@ On Windows, install the CUDA build of PyTorch first if you want to use the GPU:
 
 1. **Preprocess the data.** Edit `SRC_DIR`, `OUT_DIR` and `SIZE` at the top of `preprocess_aptos.py`, then run `python preprocess_aptos.py`.
 2. **Train.** Open `code.ipynb`, point the image folder at `train_images_384`, and run the cells. Give every training run its own checkpoint file name so older models are not overwritten.
-3. **Set the model path.** In `api.py`, set `BASE` and `MODEL_PATH` to your project folder and trained weights.
+3. Place the trained `best_resnet18_384.pth` beside `api.py`, or set the `DR_MODEL_PATH` environment variable to its full path.
 
 ---
 
 ## Run the app
 
-Start the model server and the web page in two terminals (both with the environment activated, from the project folder):
+From the project folder, start Retina Atlas and the model API together. For Windows PowerShell with Python 3.12:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install fastapi uvicorn python-multipart pillow torch torchvision numpy opencv-python-headless tqdm
+.\.venv\Scripts\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000
+```
+
+Open http://127.0.0.1:8000 and choose an original fundus image. Drag the 3D projection to rotate it. **Grade photograph** submits it to the local classifier. The viewer works without weights. Grading requires the trained 384-pixel checkpoint described above. The sample is for visualization only.
+
+For the optional Streamlit interface, install the full requirements and run these commands in separate terminals:
 
 ```bash
 uvicorn api:app --port 8000
